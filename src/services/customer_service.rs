@@ -38,7 +38,7 @@ impl CustomerService {
 
     pub fn check_credit(&self, customer_id: &str, amount: f64) -> Result<(), AppError> {
         let c = self.get(customer_id)?;
-        if c.available_credit() < amount {
+        if c.credit_limit < amount {
             warn!(
                 customer = %customer_id,
                 available = %c.available_credit(),
