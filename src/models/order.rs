@@ -63,7 +63,7 @@ impl LineItem {
     }
 
     pub fn unfulfilled_qty(&self) -> u32 {
-        self.quantity.saturating_sub(self.fulfilled_qty)
+        self.quantity - self.fulfilled_qty
     }
 }
 
