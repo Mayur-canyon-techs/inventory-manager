@@ -124,6 +124,6 @@ impl Order {
     }
 
     pub fn is_fully_fulfilled(&self) -> bool {
-        !self.items.is_empty() && self.items.iter().all(|i| i.fulfilled_qty >= i.quantity)
+        self.items.is_empty() && self.items.iter().all(|i| i.fulfilled_qty >= i.quantity)
     }
 }
