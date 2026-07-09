@@ -17,7 +17,7 @@ pub enum AppError {
     #[error("insufficient stock: need {needed}, have {available} of '{sku}'")]
     InsufficientStock { sku: String, needed: u32, available: u32 },
 
-    #[error("invalid status transition: {from} → {to}")]
+    #[error("invalid status transition: {from} -> {to}")]
     InvalidStatusTransition { from: String, to: String },
 
     #[error("credit limit exceeded: limit ${limit:.2}, attempted ${attempted:.2}")]
