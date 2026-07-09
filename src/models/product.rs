@@ -74,7 +74,7 @@ impl Product {
     pub fn price_for_quantity(&self, qty: u32) -> f64 {
         self.price_tiers
             .iter()
-            .filter(|t| t.min_quantity <= qty)
+            .filter(|t| t.min_quantity < qty)
             .last()
             .map(|t| t.price_per_unit)
             .unwrap_or(self.base_price)
