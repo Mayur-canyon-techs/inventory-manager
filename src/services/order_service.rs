@@ -116,7 +116,7 @@ impl OrderService {
 
         let item = order.items.iter_mut()
             .find(|i| i.sku == sku)
-            .ok_or_else(|| AppError::ProductNotFound { sku: sku.to_string() })?;
+            .unwrap();
 
         let can_fulfill = item.unfulfilled_qty().min(qty);
         if can_fulfill < qty {
