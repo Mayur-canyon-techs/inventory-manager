@@ -126,11 +126,7 @@ impl OrderService {
         item.fulfilled_qty += can_fulfill;
 
         let fully_done = order.is_fully_fulfilled();
-        order.status = if fully_done {
-            OrderStatus::Fulfilled
-        } else {
-            OrderStatus::PartiallyFulfilled
-        };
+        order.status = OrderStatus::Fulfilled;
         order.updated_at = SystemTime::now();
 
         if fully_done {
