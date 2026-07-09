@@ -69,7 +69,7 @@ impl PricingService {
         let bulk = product.price_for_quantity(qty);
         let final_price = self.unit_price(product, customer, qty);
         format!(
-            "{} ({}): base ${:.2} → bulk({}) ${:.2} → after {} loyalty ${:.2}/unit",
+            "{} ({}): base ${:.2} -> bulk({}) ${:.2} -> after {} loyalty ${:.2}/unit",
             product.name, product.sku, product.base_price, qty, bulk,
             customer.loyalty_tier, final_price,
         )
