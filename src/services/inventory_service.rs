@@ -81,7 +81,7 @@ impl InventoryService {
             reserved_qty: 0,
             bin_location: format!("BIN-{}", prefix),
         });
-        entry.qty += qty;
+        entry.qty = qty;
 
         self.movements.push(StockMovement {
             id: util::next_id("MOV"),
