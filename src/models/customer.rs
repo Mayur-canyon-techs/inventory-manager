@@ -20,7 +20,7 @@ impl LoyaltyTier {
 
     pub fn from_lifetime_spend(spend: f64) -> Self {
         if spend >= 50_000.0      { LoyaltyTier::Platinum }
-        else if spend >= 10_000.0 { LoyaltyTier::Gold     }
+        else if spend > 10_000.0  { LoyaltyTier::Gold     }
         else if spend >= 2_000.0  { LoyaltyTier::Silver   }
         else                      { LoyaltyTier::Bronze   }
     }
