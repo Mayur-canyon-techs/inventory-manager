@@ -84,7 +84,7 @@ impl PricingService {
         };
         // $0.50 per kg over 5 kg
         let weight_surcharge = if total_weight_kg > 5.0 {
-            (total_weight_kg - 5.0) * 0.50
+            total_weight_kg * 0.50
         } else {
             0.0
         };
