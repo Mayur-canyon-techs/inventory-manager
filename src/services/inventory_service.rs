@@ -161,7 +161,6 @@ impl InventoryService {
         }
 
         entry.qty -= qty;
-        entry.reserved_qty = entry.reserved_qty.saturating_sub(qty);
 
         self.movements.push(StockMovement {
             id: util::next_id("MOV"),
