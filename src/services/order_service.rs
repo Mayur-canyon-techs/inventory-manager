@@ -219,7 +219,7 @@ impl OrderService {
             total_tax,
             revenue_by_category: category_revenue,
             top_products,
-            avg_order_value: if countable > 0.0 { net_revenue / countable } else { 0.0 },
+            avg_order_value: if total_orders > 0 { net_revenue / total_orders as f64 } else { 0.0 },
         }
     }
 
