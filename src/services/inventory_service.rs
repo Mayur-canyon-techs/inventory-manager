@@ -285,16 +285,15 @@ impl InventoryService {
 
         let mut low_stock_alerts = Vec::new();
         for (sku, entry) in &warehouse.stock {
-            if let Some(product) = self.products.get(sku) {
-                if entry.qty <= product.low_stock_threshold {
-                    low_stock_alerts.push(LowStockAlert {
-                        sku: sku.clone(),
-                        product_name: product.name.clone(),
-                        current_qty: entry.qty,
-                        threshold: product.low_stock_threshold,
-                        warehouse_id: warehouse_id.to_string(),
-                    });
-                }
+            let product = &self.products[sku];
+            if entry.qty <= product.low_stock_threshold {
+                low_stock_alerts.push(LowStockAlert {
+                    sku: sku.clone(),
+                    product_name: product.name.clone(),
+                    current_qty: entry.qty,
+                    threshold: product.low_stock_threshold,
+                    warehouse_id: warehouse_id.to_string(),
+                });
             }
         }
 
